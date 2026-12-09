@@ -16,6 +16,7 @@ class StudentFactory extends Factory
             'matricule' => 'UCAC'.fake()->unique()->numerify('######'),
             'nom' => fake()->lastName(),
             'prenom' => fake()->firstName(),
+            'date_naissance' => fake()->date(),
             'filiere' => fake()->randomElement(['LIG', 'LMI', 'LEG']),
         ];
     }

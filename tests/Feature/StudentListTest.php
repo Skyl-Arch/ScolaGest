@@ -23,11 +23,26 @@ class StudentListTest extends TestCase
             'matricule' => 'UCAC000001',
             'nom' => 'ATANGANA',
             'prenom' => 'Paul',
+            'date_naissance' => '2005-03-14',
         ]);
 
         $this->get('/etudiants')
             ->assertOk()
             ->assertSee('UCAC000001')
-            ->assertSee('ATANGANA');
+            ->assertSee('ATANGANA')
+            ->assertSee('14/03/2005');
+    }
+
+    public function test_la_page_accepte_un_etudiant_sans_date_de_naissance(): void
+    {
+        Student::factory()->create([
+            'matricule' => 'UCAC000002',
+            'nom' => 'MBALLA',
+            'date_naissance' => null,
+        ]);
+
+        $this->get('/etudiants')
+            ->assertOk()
+            ->assertSee('UCAC000002');
     }
 }

@@ -16,6 +16,7 @@
                     <th>Matricule</th>
                     <th>Nom</th>
                     <th>Prénom</th>
+                    <th>Date de naissance</th>
                     <th>Filière</th>
                 </tr>
             </thead>
@@ -25,6 +26,7 @@
                         <td>{{ $student->matricule }}</td>
                         <td>{{ $student->nom }}</td>
                         <td>{{ $student->prenom }}</td>
+                        <td>{{ $student->date_naissance?->format('d/m/Y') }}</td>
                         <td>{{ $student->filiere }}</td>
                     </tr>
                 @endforeach
