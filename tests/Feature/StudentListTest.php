@@ -23,11 +23,13 @@ class StudentListTest extends TestCase
             'matricule' => 'UCAC000001',
             'nom' => 'ATANGANA',
             'prenom' => 'Paul',
+            'date_naissance' => '2005-03-14',
         ]);
 
         $this->get('/etudiants')
             ->assertOk()
             ->assertSee('UCAC000001')
-            ->assertSee('ATANGANA');
+            ->assertSee('ATANGANA')
+            ->assertSee('14/03/2005');
     }
 }

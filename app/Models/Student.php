@@ -15,6 +15,11 @@ class Student extends Model
         'matricule',
         'nom',
         'prenom',
+        'date_naissance',
         'filiere',
+    ];
+
+    protected $casts = [
+        'date_naissance' => 'date',
     ];
 }
