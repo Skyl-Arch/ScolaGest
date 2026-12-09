@@ -16,7 +16,7 @@
                     <th>Matricule</th>
                     <th>Nom</th>
                     <th>Prénom</th>
-                    <th>Date de naissance </th>
+                    <th>Date de naissance</th>
                     <th>Filière</th>
                 </tr>
             </thead>
