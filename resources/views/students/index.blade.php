@@ -2,15 +2,16 @@
 <html lang="fr">
 <head>
     <meta charset="utf-8">
-    <title>ScolaGest — Étudiants</title>
+    <title>ScolaGest — Liste des étudiants</title>
 </head>
 <body>
-    <h1>Liste des étudiants</h1>
+    <h1>Étudiants inscrits à ScolaGest</h1>
 
     @if ($students->isEmpty())
         <p>Aucun étudiant enregistré.</p>
     @else
         <table border="1" cellpadding="6">
+            <caption>Étudiants classés par nom</caption>
             <thead>
                 <tr>
                     <th>Matricule</th>

@@ -1,0 +1,17 @@
+#!/bin/sh
+# Hook pre-commit d'exemple (groupe 4).
+# Activation, une fois par clone : git config core.hooksPath .githooks
+
+# 1. Refuser un fichier .env (le modele .env.example reste autorise)
+if git diff --cached --name-only --diff-filter=AM | grep -qE '(^|/)\.env$'; then
+    echo "pre-commit : commit refuse, un fichier .env est dans l'index." >&2
+    exit 1
+fi
+
+# 2. Refuser des marqueurs de conflit oublies
+if git diff --cached -U0 | grep -qE '^\+(<<<<<<<|>>>>>>>) '; then
+    echo "pre-commit : commit refuse, il reste des marqueurs de conflit." >&2
+    exit 1
+fi
+
+exit 0
