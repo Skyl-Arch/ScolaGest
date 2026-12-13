@@ -78,4 +78,6 @@ La protection de `main` et `develop` n'est pas encore active : elle doit être l
 
 ## Règles du dépôt
 
-Ne pas mettre de mot de passe ni de clé API dans le dépôt, et ne pas réécrire l'historique d'une branche partagée.
+- Ne jamais committer de secret (mot de passe, clé API, `.env`).
+- Ne pas réécrire l'historique d'une branche partagée.
+- Passer par des Pull Requests pour la branche principale lorsque c'est possible.
