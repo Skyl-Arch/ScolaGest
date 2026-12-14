@@ -74,7 +74,7 @@ Le dépôt suit un **Git Flow simplifié**. Détails, comparaison des workflows 
 
 Pour contribuer : partir de `develop`, créer `feature/...`, puis ouvrir une Pull Request vers `develop`.
 
-La protection de `main` et `develop` n'est pas encore active : elle doit être lancée par le propriétaire du dépôt, qui a les droits admin (`docs/protection-branches.sh`).
+`main` et `develop` sont protégées : suppression et force push interdits, Pull Request obligatoire. Seul le propriétaire du dépôt peut modifier ces règles (Settings → Rules → Rulesets).
 
 ## Règles du dépôt
 
