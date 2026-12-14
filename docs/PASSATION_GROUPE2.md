@@ -53,5 +53,5 @@ git log --oneline --graph --all
 - Si la protection n'est pas encore active, demander au propriétaire de lancer `docs/protection-branches.sh`.
 
 ## 6. Problèmes connus
-- Les tests n'ont pas été lancés sur la machine qui a préparé les commits, car PHP n'y était pas installé. Il faut lancer `composer install` puis `php artisan test` une fois avant la démonstration. Le groupe 5 automatisera ces tests avec la CI.
-- Les « status checks » obligatoires ne sont pas encore exigés. Le groupe 5 les ajoutera quand le workflow GitHub Actions existera.
+- Les tests et le contrôle de style sont exécutés par la CI du groupe 5, et ils passent sur `develop`.
+- Les « status checks » ne sont pas encore obligatoires. Le propriétaire du dépôt peut les exiger dans le ruleset, maintenant que la CI existe.

@@ -59,6 +59,6 @@ git switch feature/theme4-git-avance
 
 ## 6. Problèmes connus
 
-- Les tests PHP n'ont pas été relancés sur le poste de démonstration, car PHP n'y était pas installé. Le groupe 5 les exécutera dans la CI.
+- Les tests PHP n'ont pas été lancés sur le poste de démonstration. La CI du groupe 5 les exécute maintenant, et ils passent sur `develop`.
 - Une partie des commits du groupe 4 avait d'abord été créée avec un autre compte Git, car le poste était partagé. Leur auteur a été corrigé, ce qui a réécrit l'historique de la branche et provoqué un force push, visible dans l'onglet « Activity ». Aucune autre branche n'a été touchée.
 - `v0.1.0-demo` est un tag de démonstration. La version officielle `v0.1.0` se posera sur `main` lorsque `develop` y sera fusionnée.
