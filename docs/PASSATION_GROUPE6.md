@@ -28,7 +28,7 @@ Au premier passage, `composer audit --locked` a trouvé 7 failles publiées déb
 Correction :
 
 ```bash
-composer update laravel/framework guzzlehttp/guzzle --with-dependencies
+composer update laravel/framework guzzlehttp/guzzle
 composer audit --locked   # plus aucune faille
 composer test             # les tests passent toujours
 ```
