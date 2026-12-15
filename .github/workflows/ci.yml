@@ -124,9 +124,31 @@ jobs:
           ignore-unfixed: true
           exit-code: '1'
 
+  image:
+    name: Image Docker de staging
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build image
+        run: docker build -t scolagest-staging .
+
+      # Mêmes vérifications qu'après un vrai déploiement : l'application répond et la base est migrée.
+      - name: Vérifier que l'application répond
+        run: |
+          docker run -d --name staging -p 8080:8080 scolagest-staging
+          curl -fsS --retry 15 --retry-delay 2 --retry-all-errors http://localhost:8080/up > /dev/null
+          curl -fsS http://localhost:8080/ > /dev/null
+          curl -fsS http://localhost:8080/etudiants | grep "ScolaGest"
+
+      - name: Afficher les logs du conteneur
+        if: failure()
+        run: docker logs staging
+
   deploy-staging:
     name: Déploiement staging
-    needs: [tests, style, phpstan, audit, trivy]
+    needs: [tests, style, phpstan, audit, trivy, image]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
