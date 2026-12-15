@@ -12,8 +12,8 @@ Le dépôt sert de support à la partie III du cours LIG524 (Git avancé, collab
 | 2 | Branches et workflows de développement | Fait |
 | 3 | Collaboration GitHub : Issues, PR et revue de code | Fait |
 | 4 | Git avancé : conflits, rebase, stash, cherry-pick et tags | Fait |
-| 5 | Pipeline CI/CD avec GitHub Actions | À faire |
-| 6 | Contrôles qualité et sécurité | À faire |
+| 5 | Pipeline CI/CD avec GitHub Actions | Fait |
+| 6 | DevSecOps : contrôles de sécurité et staging | Fait |
 
 ## Prérequis
 
@@ -51,6 +51,21 @@ php artisan test
 ```
 
 La page des étudiants est couverte par `tests/Feature/StudentListTest.php`.
+
+## Intégration continue et sécurité
+
+Le workflow `.github/workflows/ci.yml` tourne à chaque `push` et à chaque Pull Request :
+
+| Job | Rôle | Groupe |
+|---|---|---|
+| Tests PHPUnit | Lance les tests | 5 |
+| Code style (Pint) | Vérifie le style du code | 5 |
+| Analyse statique (PHPStan) | Cherche les erreurs sans exécuter le code | 6 |
+| Audit des dépendances | `composer audit --locked` et `npm audit` | 6 |
+| Scan Trivy (failles et secrets) | Failles des dépendances et secrets oubliés | 6 |
+| Déploiement staging | Après un push sur `main`, si tout est vert | 6 |
+
+Détails et passation : [`docs/PASSATION_GROUPE5.md`](docs/PASSATION_GROUPE5.md), [`docs/PASSATION_GROUPE6.md`](docs/PASSATION_GROUPE6.md).
 
 ## Organisation du code
 
