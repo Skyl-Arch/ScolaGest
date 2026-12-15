@@ -1,0 +1,9 @@
+# Service de staging sur Render. autoDeploy est coupé : seule la CI déclenche un déploiement.
+services:
+  - type: web
+    name: scolagest-staging
+    runtime: docker
+    plan: free
+    branch: main
+    autoDeploy: false
+    healthCheckPath: /up

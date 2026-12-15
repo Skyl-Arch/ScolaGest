@@ -63,6 +63,7 @@ Le workflow `.github/workflows/ci.yml` tourne à chaque `push` et à chaque Pull
 | Analyse statique (PHPStan) | Cherche les erreurs sans exécuter le code | 6 |
 | Audit des dépendances | `composer audit --locked` et `npm audit` | 6 |
 | Scan Trivy (failles et secrets) | Failles des dépendances et secrets oubliés | 6 |
+| Image Docker de staging | Construit l'image et vérifie que l'application répond | 6 |
 | Déploiement staging | Après un push sur `main`, si tout est vert | 6 |
 
 Détails et passation : [`docs/PASSATION_GROUPE5.md`](docs/PASSATION_GROUPE5.md), [`docs/PASSATION_GROUPE6.md`](docs/PASSATION_GROUPE6.md).
