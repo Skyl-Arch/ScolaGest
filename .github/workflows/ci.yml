@@ -54,3 +54,93 @@ jobs:
 
       - name: Check code style
         run: vendor/bin/pint --test
+
+  # ---------------------------------------------------------------
+  # Groupe 6 : contrôles de qualité et de sécurité (DevSecOps)
+  # ---------------------------------------------------------------
+
+  phpstan:
+    name: Analyse statique (PHPStan)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: composer:v2
+
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Run PHPStan (Larastan, niveau 5)
+        run: vendor/bin/phpstan analyse --no-progress --memory-limit=512M
+
+  audit:
+    name: Audit des dépendances
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: composer:v2
+
+      # Lit composer.lock sans rien installer : échoue dès qu'une faille connue touche une version verrouillée.
+      - name: Composer audit
+        run: composer audit --locked
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # Lit package-lock.json : échoue sur une faille de gravité haute ou critique.
+      - name: npm audit
+        run: npm audit --audit-level=high
+
+  trivy:
+    name: Scan Trivy (failles et secrets)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # Action épinglée par SHA de commit (v0.36.0) : un tag peut être déplacé, un SHA non.
+      - name: Trivy filesystem scan
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln,secret
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
+
+  deploy-staging:
+    name: Déploiement staging
+    needs: [tests, style, phpstan, audit, trivy]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: staging
+    steps:
+      # Le secret est lu dans Settings → Secrets and variables → Actions.
+      # Il passe par une variable d'environnement : sa valeur n'apparaît jamais dans le YAML ni dans les logs.
+      - name: Déclencher le déploiement
+        env:
+          STAGING_DEPLOY_HOOK: ${{ secrets.STAGING_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$STAGING_DEPLOY_HOOK" ]; then
+            echo "::notice::Secret STAGING_DEPLOY_HOOK absent : aucun déploiement effectué."
+            exit 0
+          fi
+          curl -fsS -X POST "$STAGING_DEPLOY_HOOK" > /dev/null
+          echo "Déploiement staging demandé."
