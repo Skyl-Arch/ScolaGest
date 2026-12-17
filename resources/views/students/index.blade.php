@@ -6,12 +6,13 @@
 </head>
 <body>
     <h1>Étudiants inscrits à ScolaGest</h1>
+    <p>Nombre d'étudiants : {{ $students->count() }}</p>
 
     @if ($students->isEmpty())
         <p>Aucun étudiant enregistré.</p>
     @else
         <table border="1" cellpadding="6">
-            <caption>Étudiants classés par nom</caption>
+            <caption>Étudiants classés par ordre alphabétique</caption>
             <thead>
                 <tr>
                     <th>Matricule</th>
